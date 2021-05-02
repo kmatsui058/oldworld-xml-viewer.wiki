@@ -14,10 +14,49 @@
 ```
 RDBにするなら中間テーブルが必要。ぶっちゃけめんどくさい。
 
+- 一部tripleがある
+```xml
+		<SubjectRelations>
+			<Triple>
+				<First>2</First>
+				<Second>SUBJECTRELATION_SPOUSE_OF</Second>
+				<Third>1</Third>
+			</Triple>
+			<Triple>
+				<First>3</First>
+				<Second>SUBJECTRELATION_FAMILY_SAME</Second>
+				<Third>2</Third>
+			</Triple>
+		</SubjectRelations>
+```
+
 - subject.xmlはcommentがついてる
 ```xml
 		<RelationUs comment="Has this SubjectRelationship with the Player."/>
 		<RelationLeader comment="Has this SubjectRelationship with the Leader."/>
 ```
+
+- improvament-event.xmlはsubpairまで出てくる
+```xml
+		<aaiTerrainYieldModifier>
+			<Pair>
+				<zIndex>TERRAIN_TUNDRA</zIndex>
+				<SubPair>
+					<zSubIndex>YIELD_IRON</zSubIndex>
+					<iValue>-20</iValue>
+				</SubPair>
+			</Pair>
+		</aaiTerrainYieldModifier>
+		<aaiHeightYieldModifier>
+			<Pair>
+				<zIndex>HEIGHT_HILL</zIndex>
+				<SubPair>
+					<zSubIndex>YIELD_IRON</zSubIndex>
+					<iValue>50</iValue>
+				</SubPair>
+			</Pair>
+		</aaiHeightYieldModifier>
+```
+例外は以上で終わりっぽい
 
 案：ユーザー情報や翻訳部分だけRDB化して、他はXMLのまま使った方が楽そう？

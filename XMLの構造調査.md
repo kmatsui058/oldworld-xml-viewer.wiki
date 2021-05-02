@@ -12,8 +12,12 @@
 			</Pair>
 		</aiRating>
 ```
+RDBにするなら中間テーブルが必要。ぶっちゃけめんどくさい。
+
 - subject.xmlはcommentがついてる
 ```xml
 		<RelationUs comment="Has this SubjectRelationship with the Player."/>
 		<RelationLeader comment="Has this SubjectRelationship with the Leader."/>
 ```
+
+案：ユーザー情報や翻訳部分だけRDB化して、他はXMLのまま使った方が楽そう？
